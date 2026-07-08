@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog-platform</title>
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+    <div class="container">
+    <nav class="navbar">
+        <a href="/">🏠 Home</a>
+        <form class="search-form" action="/" method="GET">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search essays..."
+                value="<%= search || '' %>">
+        
+            <button type="submit">
+                🔍
+            </button>
+        
+        </form>
+        <a href="/create">✍️ Create Essay</a>
+    </nav> 
+    <h1>Essays</h1>
+    <% essays.forEach((essay)=>{%>
+        <div class="essay">
+            <h4>
+                <a href="/essay/<%= essay.id %>">
+                    <%= essay.title %>
+                </a>
+            </h4>
+            <small>
+                Published on <%= essay.date.toLocaleDateString("en-GB", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                }) %>
+            </small>
+            <hr>
+        </div>
+   <% });
+     %>  
+ </div>
+</body>
+</html>

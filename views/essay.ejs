@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= essay.title %></title>
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+    <div class="container">
+    <nav class="navbar">
+
+        <a href="/">🏠 Home</a>
+        <a href="/create">✍️ Create Essay</a>
+        <a href="/edit/<%= essay.id %>">✏ Edit</a>
+        <form action="/delete/<%= essay.id %>" method="POST">
+            <button type="submit">🗑 Delete</button>
+        </form>
+        </nav>
+<h1><%= essay.title %></h1>
+
+<p class=" published">
+Published on
+<%= essay.date.toLocaleDateString("en-GB",{
+    day:"2-digit",
+    month:"short",
+    year:"numeric"
+}) %>
+</p>
+
+<hr>
+
+<p>
+    <%= essay.content %>
+</p>
+
+<% if (essay.notes) { %>
+    <h3>Notes</h3>
+    <p><%= essay.notes %></p>
+<% } %>
+
+<p>
+<strong>Credits:</strong>
+<%= essay.credits %>
+</p>
+<hr></div>
+</body>
+</html>
